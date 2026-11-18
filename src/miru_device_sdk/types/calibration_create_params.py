@@ -9,11 +9,7 @@ __all__ = ["CalibrationCreateParams", "Content"]
 
 class CalibrationCreateParams(TypedDict, total=False):
     component: Required[str]
-    """Slug of the component the calibrated unit belongs to, such as `arm`.
-
-    Miru resolves it to the component, creating the component the first time it is
-    reported.
-    """
+    """Slug of the component the calibrated unit belongs to, such as `arm`."""
 
     content: Required[Content]
     """The calibration's content, at most 1 MiB.
@@ -22,17 +18,13 @@ class CalibrationCreateParams(TypedDict, total=False):
     """
 
     reported_by: str
-    """Who reported the calibration, as the device knows them, such as
+    """
+    Who reported the calibration, as the device knows them, such as
     `Benjamin Smidt`.
-
-    Free text, at most 255 characters. Miru stores it unchanged.
     """
 
     serial_number: str
-    """
-    Serial number of the physical unit that was calibrated, not of the device, such
-    as `SN-1234`. Free text, at most 255 characters.
-    """
+    """Serial number of the physical unit that was calibrated, such as `SN-1234`."""
 
 
 class Content(TypedDict, total=False):
@@ -46,14 +38,6 @@ class Content(TypedDict, total=False):
 
     format: Required[Literal["json", "yaml", "jsonc", "xml", "csv", "text"]]
     """
-    The serialization format of stored content, such as a config instance or a
-    calibration. A config instance is written to the device filesystem in this
-    format.
-
-    - `json`: standard JSON.
-    - `yaml`: YAML 1.2.
-    - `jsonc`: JSON with comments (JSON plus `//` and `/* */` comment syntax).
-    - `xml`: XML.
-    - `csv`: comma-separated values (RFC 4180).
-    - `text`: plain, unstructured text with no specific format.
+    Serialization format of stored content, such as a config instance or
+    calibration.
     """

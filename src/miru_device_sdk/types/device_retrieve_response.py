@@ -14,23 +14,18 @@ class DeviceRetrieveResponse(BaseModel):
 
     last_connected_secs_ago: Optional[int] = None
     """
-    Seconds since the device last connected to the backend, as measured by the agent
-    when it built this response, or null if it hasn't connected since the agent last
-    started.
+    Seconds since the device last connected to the backend, as measured by the
+    agent.
     """
 
     last_disconnected_secs_ago: Optional[int] = None
     """
     Seconds since the device last disconnected from the backend, as measured by the
-    agent when it built this response, or null if it hasn't disconnected since the
-    agent last started.
+    agent.
     """
 
     last_synced_secs_ago: Optional[int] = None
-    """
-    Seconds since the device last synced, as measured by the agent when it built
-    this response, or null if it hasn't synced since the agent last started.
-    """
+    """Seconds since the device last synced, as measured by the agent."""
 
     name: str
     """Name of the device."""
@@ -39,9 +34,4 @@ class DeviceRetrieveResponse(BaseModel):
     """The object type, which is always `device`."""
 
     status: Literal["online", "offline"]
-    """The status of the device.
-
-    - Online: The miru agent is connected
-    - Offline: The miru agent is disconnected (e.g. network issues, device is
-      powered off, etc.)
-    """
+    """Whether the agent is connected to Miru."""

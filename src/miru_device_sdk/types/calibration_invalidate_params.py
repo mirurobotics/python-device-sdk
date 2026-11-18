@@ -18,8 +18,7 @@ class CalibrationInvalidateParams(TypedDict, total=False):
     """
 
     report_id: str
-    """Report ID of the calibration the caller expects to be `component`'s latest.
+    """Report ID the caller expects to be the latest.
 
-    If it is not `component`'s current latest calibration, the agent invalidates
-    nothing. Leave it out to invalidate whatever is latest.
+    If it isn't, nothing is invalidated.
     """

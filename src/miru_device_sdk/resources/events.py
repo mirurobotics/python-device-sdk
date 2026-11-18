@@ -59,10 +59,8 @@ class EventsResource(SyncAPIResource):
         Subscribe to a Server-Sent Events (SSE) stream of agent lifecycle events.
 
         Args:
-          after: Event ID cursor to resume from. Retained events with `id` greater than this
-              value are replayed, then live events follow. If the cursor is older than the
-              earliest retained event, the server returns `410 Gone`. Takes precedence over
-              the `Last-Event-ID` header.
+          after: Event ID to resume after. Returns `410 Gone` if older than the earliest retained
+              event. Overrides `Last-Event-ID`.
 
           types: Event types to receive. If omitted, all event types are sent.
 
@@ -134,10 +132,8 @@ class AsyncEventsResource(AsyncAPIResource):
         Subscribe to a Server-Sent Events (SSE) stream of agent lifecycle events.
 
         Args:
-          after: Event ID cursor to resume from. Retained events with `id` greater than this
-              value are replayed, then live events follow. If the cursor is older than the
-              earliest retained event, the server returns `410 Gone`. Takes precedence over
-              the `Last-Event-ID` header.
+          after: Event ID to resume after. Returns `410 Gone` if older than the earliest retained
+              event. Overrides `Last-Event-ID`.
 
           types: Event types to receive. If omitted, all event types are sent.
 

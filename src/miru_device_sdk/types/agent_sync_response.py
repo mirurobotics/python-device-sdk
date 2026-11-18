@@ -13,10 +13,7 @@ class AgentSyncResponse(BaseModel):
     """The result of attempting to sync the device."""
 
     cooldown_ends_in_secs: int
-    """
-    Seconds until the cooldown ends, rounded up, as measured by the agent when it
-    built this response. `0` exactly when `in_cooldown` is false.
-    """
+    """Seconds until the cooldown ends, as measured by the agent."""
 
     in_cooldown: bool
     """Whether the device is currently in cooldown."""
@@ -28,10 +25,7 @@ class AgentSyncResponse(BaseModel):
     """
 
     last_synced_secs_ago: Optional[int] = None
-    """
-    Seconds since the device last synced, as measured by the agent when it built
-    this response, or null if it hasn't synced since the agent last started.
-    """
+    """Seconds since the device last synced, as measured by the agent."""
 
     message: str
     """The message of the result."""

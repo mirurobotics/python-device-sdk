@@ -69,18 +69,15 @@ class CalibrationsResource(SyncAPIResource):
         Report a calibration to Miru.
 
         Args:
-          component: Slug of the component the calibrated unit belongs to, such as `arm`. Miru
-              resolves it to the component, creating the component the first time it is
-              reported.
+          component: Slug of the component the calibrated unit belongs to, such as `arm`.
 
           content: The calibration's content, at most 1 MiB. The agent uploads it to Miru
               unchanged.
 
           reported_by: Who reported the calibration, as the device knows them, such as
-              `Benjamin Smidt`. Free text, at most 255 characters. Miru stores it unchanged.
+              `Benjamin Smidt`.
 
-          serial_number: Serial number of the physical unit that was calibrated, not of the device, such
-              as `SN-1234`. Free text, at most 255 characters.
+          serial_number: Serial number of the physical unit that was calibrated, such as `SN-1234`.
 
           extra_headers: Send extra headers
 
@@ -163,9 +160,8 @@ class CalibrationsResource(SyncAPIResource):
           reason: Why the calibration is no longer valid, such as `power cycle`. Free text, at
               most 512 characters, and not blank.
 
-          report_id: Report ID of the calibration the caller expects to be `component`'s latest. If
-              it is not `component`'s current latest calibration, the agent invalidates
-              nothing. Leave it out to invalidate whatever is latest.
+          report_id: Report ID the caller expects to be the latest. If it isn't, nothing is
+              invalidated.
 
           extra_headers: Send extra headers
 
@@ -267,18 +263,15 @@ class AsyncCalibrationsResource(AsyncAPIResource):
         Report a calibration to Miru.
 
         Args:
-          component: Slug of the component the calibrated unit belongs to, such as `arm`. Miru
-              resolves it to the component, creating the component the first time it is
-              reported.
+          component: Slug of the component the calibrated unit belongs to, such as `arm`.
 
           content: The calibration's content, at most 1 MiB. The agent uploads it to Miru
               unchanged.
 
           reported_by: Who reported the calibration, as the device knows them, such as
-              `Benjamin Smidt`. Free text, at most 255 characters. Miru stores it unchanged.
+              `Benjamin Smidt`.
 
-          serial_number: Serial number of the physical unit that was calibrated, not of the device, such
-              as `SN-1234`. Free text, at most 255 characters.
+          serial_number: Serial number of the physical unit that was calibrated, such as `SN-1234`.
 
           extra_headers: Send extra headers
 
@@ -361,9 +354,8 @@ class AsyncCalibrationsResource(AsyncAPIResource):
           reason: Why the calibration is no longer valid, such as `power cycle`. Free text, at
               most 512 characters, and not blank.
 
-          report_id: Report ID of the calibration the caller expects to be `component`'s latest. If
-              it is not `component`'s current latest calibration, the agent invalidates
-              nothing. Leave it out to invalidate whatever is latest.
+          report_id: Report ID the caller expects to be the latest. If it isn't, nothing is
+              invalidated.
 
           extra_headers: Send extra headers
 

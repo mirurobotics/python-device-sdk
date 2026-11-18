@@ -16,10 +16,7 @@ class Calibration(BaseModel):
     """Slug of the component the calibrated unit belongs to."""
 
     invalidated_at: Optional[datetime] = None
-    """
-    Timestamp of when a device app marked this calibration invalid, or null if it is
-    valid. A newer calibration for the component replaces it.
-    """
+    """Timestamp of when a device app marked this calibration invalid."""
 
     object: Literal["calibration"]
     """The object type, which is always `calibration`."""
@@ -34,13 +31,7 @@ class Calibration(BaseModel):
     """Timestamp of when the agent received the calibration."""
 
     reported_by: Optional[str] = None
-    """
-    Who reported the calibration, as it was reported, such as `Benjamin Smidt`; null
-    if no one was reported.
-    """
+    """Who reported the calibration, as it was reported, such as `Benjamin Smidt`."""
 
     serial_number: Optional[str] = None
-    """
-    Serial number of the physical unit that was calibrated, not of the device, such
-    as `SN-1234`, or null if none was reported. Free text, at most 255 characters.
-    """
+    """Serial number of the physical unit that was calibrated, such as `SN-1234`."""

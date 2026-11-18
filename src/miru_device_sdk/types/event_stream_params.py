@@ -12,11 +12,10 @@ __all__ = ["EventStreamParams"]
 
 class EventStreamParams(TypedDict, total=False):
     after: int
-    """Event ID cursor to resume from.
+    """Event ID to resume after.
 
-    Retained events with `id` greater than this value are replayed, then live events
-    follow. If the cursor is older than the earliest retained event, the server
-    returns `410 Gone`. Takes precedence over the `Last-Event-ID` header.
+    Returns `410 Gone` if older than the earliest retained event. Overrides
+    `Last-Event-ID`.
     """
 
     types: SequenceNotStr[str]
