@@ -6,9 +6,6 @@ resolution-markers = [
     "python_full_version < '3.14' and extra != 'group-15-miru-device-sdk-pydantic-v1' and extra == 'group-15-miru-device-sdk-pydantic-v2'",
     "extra == 'group-15-miru-device-sdk-pydantic-v1' and extra != 'group-15-miru-device-sdk-pydantic-v2'",
     "extra != 'group-15-miru-device-sdk-pydantic-v1' and extra != 'group-15-miru-device-sdk-pydantic-v2'",
-    "python_version < '0'",
-    "python_version < '0'",
-    "python_version < '0'",
 ]
 conflicts = [[
     { package = "miru-device-sdk", group = "pydantic-v1" },
