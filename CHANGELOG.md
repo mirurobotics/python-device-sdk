@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.12.0](https://github.com/mirurobotics/python-device-sdk/compare/v0.11.0...v0.12.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **configs:** match schema outline nodes to core outline fields ([#548](https://github.com/mirurobotics/python-device-sdk/issues/548))
+
+### Features
+
+* **configs:** match schema outline nodes to core outline fields ([#548](https://github.com/mirurobotics/python-device-sdk/issues/548)) ([da08f20](https://github.com/mirurobotics/python-device-sdk/commit/da08f206bd3125e0b8a0058ae66f2ccbc265fd26))
+* **lint:** cap every description at 120 characters ([#525](https://github.com/mirurobotics/python-device-sdk/issues/525)) ([5b574ab](https://github.com/mirurobotics/python-device-sdk/commit/5b574ab82642176094066fffb751351ca4b80ca9))
+
+
+### Bug Fixes
+
+* **ci:** run the PyPI publish job in the protected pypi environment ([#13](https://github.com/mirurobotics/python-device-sdk/issues/13)) ([43b2047](https://github.com/mirurobotics/python-device-sdk/commit/43b2047281f37a99fc233f8163a6c7ecea87af78))
+
 ## [0.11.0](https://github.com/mirurobotics/python-device-sdk/compare/v0.10.0...v0.11.0) (2026-11-17)
 
 
